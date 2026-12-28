@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projeto Mancha</title>
+<meta name="description" content="Projeto Mancha: rótulos desenhados à mão. Em breve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+:root {
+  --wall: #E8E5DB;
+  --wall-deep: #DDD9CD;
+  --glow: #F1EFE8;
+  --ink: #2A2824;
+  --muted: #6A665B;
+  --rule: rgba(42, 40, 36, 0.16);
+  --grain: 0.3;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #2A2926;
+    --wall-deep: #232220;
+    --glow: #34322E;
+    --ink: #E9E6DC;
+    --muted: #A5A196;
+    --rule: rgba(233, 230, 220, 0.16);
+    --grain: 0.22;
+    color-scheme: dark;
+  }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.en { display: none; }
+:root[data-lang="en"] .en { display: inline; }
+:root[data-lang="en"] .pt { display: none; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  display: flex;
+  flex-direction: column;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 12% 0%, var(--glow), transparent 70%),
+    radial-gradient(820px 600px at 100% 65%, var(--wall-deep), transparent 70%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap { position: relative; z-index: 1; width: 100%; max-width: 1000px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: 0.04em; }
+.top .mark { font-weight: 500; }
+.lang { display: flex; gap: 12px; }
+.lang button { font: inherit; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); background: none; border: 0; border-bottom: 1px solid transparent; padding: 6px 2px; cursor: pointer; }
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 12vw, 120px); }
+.eyebrow { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-weight: 300; font-size: clamp(3rem, 11vw, 6.5rem); line-height: 1.02; letter-spacing: -0.02em; }
+.lede { margin: 26px 0 0; max-width: 46ch; font-size: clamp(1.05rem, 2vw, 1.2rem); font-weight: 300; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="mark">Joana Lucas</span>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="pt" aria-pressed="true" lang="pt">PT</button>
+      <button type="button" data-set="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Projeto Mancha</p>
+    <h1><span class="pt" lang="pt">Em breve</span><span class="en" lang="en">Soon</span></h1>
+    <p class="lede">
+      <span class="pt" lang="pt">Estou a voltar a desenhar rótulos com as mãos: papel, tinta, impressão e as texturas das coisas reais. Esta página abre em breve.</span>
+      <span class="en" lang="en">I'm designing labels with my hands again: paper, ink, print and the textures of real things. This page opens soon.</span>
+    </p>
+  </main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btns = [].slice.call(document.querySelectorAll('.lang button'));
+  var lang = 'pt';
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'pt' || saved === 'en') lang = saved;
+    else if ((navigator.language || '').toLowerCase().indexOf('pt') !== 0) lang = 'en';
+  } catch (e) {}
+  function apply(l) {
+    root.setAttribute('lang', l);
+    root.setAttribute('data-lang', l);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === l ? 'true' : 'false'); });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-set');
+      apply(l);
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    });
+  });
+  apply(lang);
+})();
+</script>
+</body>
+</html>
